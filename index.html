@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grand Horizon | Luxury Hotel Booking</title>
+    <meta name="description"
+        content="Book your stay at Grand Horizon. Experience luxury like never before with our seamless booking experience.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Custom Style -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Dynamic Background Slider -->
+    <div class="bg-slider">
+        <div class="bg-slide active"
+            style="background-image: url('https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80')">
+        </div>
+        <div class="bg-slide"
+            style="background-image: url('https://images.unsplash.com/photo-1571896349842-33c89424de2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80')">
+        </div>
+        <div class="bg-slide"
+            style="background-image: url('https://images.unsplash.com/photo-1566073771259-6a8506099945?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80')">
+        </div>
+        <div class="bg-slide"
+            style="background-image: url('https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80')">
+        </div>
+        <div class="bg-overlay"></div>
+    </div>
+
+    <!-- Floating Background Features -->
+    <div class="features-bar" id="features-bar">
+        <!-- Will be populated by JS -->
+    </div>
+
+    <!-- Dynamic Showcase Content -->
+    <div class="showcase-container active" id="showcase">
+        <div class="showcase-content">
+            <h1 id="showcase-title">Grand Horizon</h1>
+            <p id="showcase-subtitle" class="subtitle">Experience the Pinnacle of Luxury</p>
+            <div class="nav-buttons">
+                <button class="nav-btn back-btn" id="prev-showcase" style="display: none;">
+                    <i class="fas fa-arrow-left"></i> Previous
+                </button>
+                <button class="nav-btn next-btn" id="next-showcase">
+                    Explore Next <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Final Booking Form Container (Hidden by default) -->
+    <div class="container" id="booking-container" style="display: none;">
+        <header>
+            <h1>Your Reservation</h1>
+            <p class="subtitle">Complete your luxury stay</p>
+        </header>
+
+        <form id="hotel-booking-form" class="booking-form" novalidate>
+            <!-- Selected Hotel (Selectable) -->
+            <div class="form-group full-width">
+                <label for="hotel-name">
+                    <i class="fa-solid fa-hotel"></i> Select Your Hotel
+                </label>
+                <select id="hotel-name" name="hotel-name">
+                    <option value="Grand Horizon">Grand Horizon - Prestige District</option>
+                    <option value="Azure Escape">Azure Escape - Cliffside Retreat</option>
+                    <option value="Royal Sanctuary">Royal Sanctuary - Artisan Oasis</option>
+                    <option value="Sunset Paradise">Sunset Paradise - Tropical Haven</option>
+                </select>
+            </div>
+
+            <!-- Check-in Date -->
+            <div class="form-group">
+                <label for="check-in">
+                    <i class="fa-solid fa-calendar-check"></i> Check-in Date
+                </label>
+                <input type="date" id="check-in" name="check-in" required>
+                <div class="error-message" id="check-in-error">Please select a check-in date.</div>
+            </div>
+
+            <!-- Check-out Date -->
+            <div class="form-group">
+                <label for="check-out">
+                    <i class="fa-solid fa-calendar-xmark"></i> Check-out Date
+                </label>
+                <input type="date" id="check-out" name="check-out" required>
+                <div class="error-message" id="check-out-error">Check-out must be after check-in.</div>
+            </div>
+
+            <!-- Room Type -->
+            <div class="form-group">
+                <label for="room-type">
+                    <i class="fa-solid fa-bed"></i> Room Type
+                    <span class="info-icon" data-tooltip="Suites include private lounge access">?</span>
+                </label>
+                <select id="room-type" name="room-type" required>
+                    <option value="" disabled selected>Select a room type...</option>
+                    <option value="single">Deluxe Single Room</option>
+                    <option value="double">Premium Double Room</option>
+                    <option value="suite">Executive Suite</option>
+                    <option value="presidential">Presidential Suite</option>
+                </select>
+                <div class="error-message" id="room-type-error">Please select a room type.</div>
+            </div>
+
+            <!-- Guests -->
+            <div class="form-group">
+                <label>
+                    <i class="fa-solid fa-users"></i> Guest Count
+                </label>
+                <div class="guest-inputs">
+                    <input type="number" id="adults" name="adults" placeholder="Adults" min="1" max="10" required>
+                    <input type="number" id="children" name="children" placeholder="Children" min="0" max="10">
+                </div>
+                <div class="error-message" id="guests-error">At least one adult is required.</div>
+            </div>
+
+            <!-- Special Requests -->
+            <div class="form-group full-width">
+                <label for="special-requests">
+                    <i class="fa-solid fa-comment-dots"></i> Special Requests (Optional)
+                </label>
+                <textarea id="special-requests" name="special-requests"
+                    placeholder="e.g., Dietary requirements, airport pickup, anniversary celebrations..."></textarea>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="form-actions">
+                <button type="button" class="secondary-btn" id="back-to-showcase">
+                    <i class="fas fa-images"></i> Back to Gallery
+                </button>
+                <button type="submit" class="submit-btn">
+                    Confirm Reservation <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Success Message Overlay -->
+    <div id="success-overlay">
+        <div class="success-card">
+            <i class="fa-solid fa-circle-check"></i>
+            <h2>Booking Successful!</h2>
+            <div class="booking-summary">
+                <p><strong>Hotel:</strong> <span id="summary-hotel"></span></p>
+                <p><strong>Room:</strong> <span id="summary-room"></span></p>
+            </div>
+            <p>Our concierge will contact you shortly to confirm your luxury stay.</p>
+            <button class="close-btn" id="close-success">Perfect</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
